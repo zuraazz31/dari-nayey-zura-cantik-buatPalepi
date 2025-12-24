@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Interactive Apology Letter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Inter',sans-serif}
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#fde2e4,#fadadd);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  background:white;
+  width:90%;
+  max-width:420px;
+  padding:36px;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+h1{
+  font-size:22px;
+  margin-bottom:18px;
+}
+#text{
+  font-size:14.5px;
+  line-height:1.75;
+  min-height:150px;
+  color:#555;
+  white-space:pre-line;
+  transition:.4s;
+}
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:999px;
+  background:#ff8fab;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+button.secondary{
+  background:#e0e0e0;
+  color:#333;
+  margin-left:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="title">hey.</h1>
+  <div id="text">our first date?</div>
+  <div id="buttons">
+    <button onclick="next()">yes</button>
+    <button class="secondary" onclick="next()">of course</button>
+  </div>
+</div>
+
+<script>
+const flow = [
+{t:"hey.",c:"our first date?"},
+{t:"hmm..",c:"are you still mad at me?"},
+{t:"okay..",c:"ready to read my letter?"},
+{t:"hey, i'm sorry.",c:`kalau aku sering gabisa ngertiin kamu dari sudut pandang kamu.
+aku kebanyakan mikir cuman pake cara aku sendiri,
+sampe lupa buat mikirin perasaan kamu dan hal'detail.`},
+{t:"",c:`jujur aja, banyak salahnya emg dari aku.
+salah paham, sikap aku, cara aku ngambil keputusan.
+semuanya.
+aku minta maaf terus, mungkin kamu cape dengernya,
+but i mean it every time.`},
+{t:"",c:`aku orangnya gaenakan, sering ragu, plin plan,
+dan akhirnya malah nyakitin kamu tanpa aku sadari.
+banyak hal kecil yang aku anggap sepele
+'the details'
+dan itu salahku.`},
+{t:"",c:`but i need u to believe me.
+even before all of this,
+i was always thinking bout u.`},
+{t:"",c:`i choose you.
+not because you're perfect,
+but because you're you.
+and that's more than enough for me.`},
+{t:"",c:`i love you.
+always.
+
+forever yours,
+ur nayey ❤️
+
+please jangan marah lagi ya.`},
+];
+
+let i=0;
+function next(){
+  i++;
+  if(i>=flow.length)return;
+  document.getElementById("title").innerText=flow[i].t;
+  document.getElementById("text").innerText=flow[i].c;
+  if(i>=2){
+    document.getElementById("buttons").innerHTML=
+      `<button onclick="next()">continue</button>`;
+  }
+}
+</script>
+
+</body>
+</html>
